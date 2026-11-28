@@ -13,3 +13,7 @@ gem "simplecov", "~> 1.2"
 group :test do
   gemspec path: "mcp"
 end
+
+group :development, :test do
+  gem "bundler-audit", require: false
+end
