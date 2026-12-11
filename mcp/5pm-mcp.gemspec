@@ -15,5 +15,5 @@ Gem::Specification.new do |spec|
   spec.metadata["rubygems_mfa_required"] = "true"
   spec.metadata["allowed_push_host"] = "https://rubygems.org"
   spec.add_dependency "5pm", "~> 0.2.0"
-  spec.add_dependency "mcp", ">= 1.6.1", "< 1.13.0"
+  spec.add_dependency "mcp", ">= 1.6.1", "< 1.14.0"
 end
