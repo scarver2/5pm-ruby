@@ -1,0 +1,2 @@
+# PR #44 review: historical synthetic sandbox fixture used to assert stderr redaction.
+9b7e75e09f4ef0d61386bcd21b9ed24e79ad11ed:spec/sandbox_check_spec.rb:generic-api-key:51
