@@ -1,6 +1,6 @@
 {
-  "rubygems/release-gem@5c53f5308233b7c0f47411f0471b3faae6fa57b2": {
-    "source": "https://github.com/rubygems/release-gem/blob/5c53f5308233b7c0f47411f0471b3faae6fa57b2/action.yml",
-    "inputs": ["token", "await-release", "setup-trusted-publisher", "attestations", "working-directory"]
+  "rubygems/release-gem@2654a0fe0dc39725c07fe84d7fe863a084f2424e": {
+    "source": "https://github.com/rubygems/release-gem/blob/2654a0fe0dc39725c07fe84d7fe863a084f2424e/action.yml",
+    "inputs": ["token", "await-release", "setup-trusted-publisher", "owner", "attestations", "working-directory"]
   }
 }
