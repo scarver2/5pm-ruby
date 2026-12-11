@@ -74,7 +74,7 @@ RSpec.describe ReleasePreparation do
                                 "/versions/#{target}", "**#{target}**", "tree/v#{target}")
       expect(readme).not_to include("--version #{FivePM::VERSION}")
       adapter = described_class.install_docs(read("mcp/README.md"), FivePM::VERSION, target)
-      expect(adapter).to include("gem install 5pm-mcp --version #{target}", "[#{target} is published")
+      expect(adapter).to include("gem install 5pm-mcp --version #{target}", "/gems/5pm-mcp/versions/#{target}")
       expect(adapter).to include("Available since 0.2.0")
       expect { described_class.install_docs("No versions here.\n", "0.2.1", target) }.to raise_error(/no install/)
     end
