@@ -99,8 +99,8 @@ PLATFORMS
 DEPENDENCIES
   5pm!
   5pm-mcp!
-  mcp (= 1.6.1)
   bundler-audit
+  mcp (= 1.6.1)
   parallel (~> 1.28.0)
   rake (~> 13.0)
   rbs (~> 4.1.3)
