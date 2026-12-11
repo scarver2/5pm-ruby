@@ -16,13 +16,11 @@ module LiveRecordChecks
       return true
     end
     wire = service == :project_groups ? "projectsgroups" : "users"
-    raw = resource.list
-    response = if raw.is_a?(FivePM::Response)
-                 raw
+    list_result = resource.list
+    response = if list_result.is_a?(FivePM::Response)
+                 list_result
                else
-                 FivePM::Response.new(raw,
-                                      contract: FivePM::OPERATIONS.dig(wire,
-                                                                       "getAll"))
+                 FivePM::Response.new(list_result, contract: FivePM::OPERATIONS.dig(wire, "getAll"))
                end
     items = response.list&.items
     raise FivePM::ProtocolError, "missing cleanup list" unless items.is_a?(Array)
