@@ -17,3 +17,7 @@ group :test do
   gemspec path: "../mcp"
   gem "mcp", "1.6.1"
 end
+
+group :development, :test do
+  gem "bundler-audit", require: false
+end

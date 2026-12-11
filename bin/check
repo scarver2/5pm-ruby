@@ -14,8 +14,7 @@
 # Semgrep (free community rules, no login) and gitleaks run from PATH. With mise:
 #   mise use pipx:semgrep@1.187.0 gitleaks@8.30.1
 
-set -uo pipefail
-cd "$(dirname "$0")/.." || exit 1
+source "$(dirname "$0")/_lib.sh"
 
 CHECKS=(rubocop bundler-audit semgrep gitleaks)
 
@@ -23,15 +22,16 @@ FULL=false
 for arg in "$@"; do
   case "$arg" in
     --full) FULL=true ;;
-    -h | --help) sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h | --help) sed -n '2,13p' "$BIN_DIR/check" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "bin/check: unknown argument: $arg" >&2; exit 2 ;;
   esac
 done
 
 resolve_base() {
   local base=""
-  if [[ -n "${CHECK_BASE:-}" ]] && git rev-parse --verify --quiet "${CHECK_BASE}^{commit}" >/dev/null; then
-    base="$(git rev-parse "${CHECK_BASE}^{commit}")"
+  if [[ -n "${CHECK_BASE:-}" ]]; then
+    git rev-parse --verify --quiet "${CHECK_BASE}^{commit}" || return 0
+    return
   else
     local default
     default="$(git symbolic-ref --quiet --short refs/remotes/origin/HEAD 2>/dev/null || echo "origin/master")"
@@ -51,27 +51,26 @@ if [[ "$FULL" == false ]]; then
 fi
 
 need() {
-  command -v "$1" >/dev/null 2>&1 && return 0
+  run bash -c 'command -v "$1"' _ "$1" >/dev/null 2>&1 && return 0
   echo "$1 is not installed; see the header of bin/check" >&2
   return 127
 }
 
-check_rubocop() { bundle exec rubocop; }
-check_bundler_audit() { bundle exec bundler-audit check --update; }
-check_brakeman() { bundle exec brakeman --no-pager --quiet --exit-on-warn --exit-on-error; }
+check_rubocop() { bundle_exec rubocop; }
+check_bundler_audit() { bundle_exec bundler-audit check --update; }
 
 check_semgrep() {
   need semgrep || return
   local args=(scan --config p/default --metrics off --error --quiet)
   [[ "$FULL" == false ]] && args+=(--baseline-commit "$BASE")
-  semgrep "${args[@]}"
+  run semgrep "${args[@]}"
 }
 
 check_gitleaks() {
   need gitleaks || return
   local args=(git --redact --no-banner --verbose)
   [[ "$FULL" == false ]] && args+=(--log-opts="${BASE}..HEAD")
-  gitleaks "${args[@]}" .
+  run gitleaks "${args[@]}" .
 }
 
 if [[ "$FULL" == true ]]; then
