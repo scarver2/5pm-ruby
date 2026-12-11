@@ -2,9 +2,9 @@
 
 Ruby SDK for 5pm API v2. MIT licensed; Ruby 3.2+.
 
-Version **0.2.2** release links: [5pm](https://rubygems.org/gems/5pm/versions/0.2.2)
-and [5pm-mcp](https://rubygems.org/gems/5pm-mcp/versions/0.2.2), and source tag
-[`v0.2.2`](https://github.com/scarver2/5pm-ruby/tree/v0.2.2).
+Version **0.2.3** release links: [5pm](https://rubygems.org/gems/5pm/versions/0.2.3)
+and [5pm-mcp](https://rubygems.org/gems/5pm-mcp/versions/0.2.3), and source tag
+[`v0.2.3`](https://github.com/scarver2/5pm-ruby/tree/v0.2.3).
 See the [CHANGELOG](CHANGELOG.md) for details. Live API refreshes are optional and owner-controlled.
 
 ## Installation
@@ -12,21 +12,21 @@ See the [CHANGELOG](CHANGELOG.md) for details. Live API refreshes are optional a
 Install the core SDK:
 
 ```sh
-gem install 5pm --version 0.2.2
+gem install 5pm --version 0.2.3
 ```
 
 For the standalone MCP server, install the adapter; it also installs the core SDK:
 
 ```sh
-gem install 5pm-mcp --version 0.2.2
+gem install 5pm-mcp --version 0.2.3
 ```
 
 With Bundler, add the package you need to your Gemfile:
 
 ```ruby
-gem "5pm", "~> 0.2.2"
+gem "5pm", "~> 0.2.3"
 # For MCP applications, use this instead (it includes the core SDK):
-# gem "5pm-mcp", "~> 0.2.2"
+# gem "5pm-mcp", "~> 0.2.3"
 ```
 
 Then run `bundle install`. Load the SDK with `require "five_pm"`;
