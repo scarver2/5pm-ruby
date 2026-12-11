@@ -92,6 +92,8 @@ RSpec.describe ReleasePreparation do
     scripts = %w[_lib.sh release-prepare support/release_prepare.rb support/release_preparation.rb]
 
     def git(directory, *arguments)
+      # Git receives argument-vector commands for the temporary fixture repository.
+      # nosemgrep: ruby.lang.security.dangerous-exec.dangerous-exec
       output, status = Open3.capture2e("git", "-C", directory, *arguments)
       raise "fixture Git failed: #{output}" unless status.success?
 
@@ -99,6 +101,8 @@ RSpec.describe ReleasePreparation do
     end
 
     def prepare(directory, *arguments)
+      # Bash executes the repository script with separate fixture arguments.
+      # nosemgrep: ruby.lang.security.dangerous-exec.dangerous-exec
       Open3.capture2e("bash", File.join(directory, "bin/release-prepare"), *arguments)
     end
 

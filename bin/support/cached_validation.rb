@@ -91,6 +91,8 @@ class FivePMCachedValidation
                     "FIVE_PM_PASSWORD" => credential(service, "password"), "FIVE_PM_SANDBOX" => "1",
                     "FIVE_PM_SANDBOX_HOST" => host, "FIVE_PM_ALLOW_MUTATIONS" => nil }
     before = fingerprint
+    # Argument-vector execution of the repository live-check script. Credentials stay in its environment.
+    # nosemgrep: ruby.lang.security.dangerous-exec.dangerous-exec
     output, _, status = Open3.capture3(environment, RbConfig.ruby, File.join(@root, "bin/live-check"), chdir: @root)
     unless status.success?
       raise ArgumentError,

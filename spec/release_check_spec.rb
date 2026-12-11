@@ -5,6 +5,8 @@ require "fileutils"
 
 RSpec.describe "read-only release preflight" do
   def run_git(directory, *arguments)
+    # Git receives argument-vector commands for the temporary fixture repository.
+    # nosemgrep: ruby.lang.security.dangerous-exec.dangerous-exec
     output, status = Open3.capture2e("git", "-C", directory, *arguments)
     raise "fixture Git failed" unless status.success?
 
