@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.3 — 2026-12-11
 
 - Allow `mcp` 1.13.x in `5pm-mcp` while retaining support for 1.6.1.
 
