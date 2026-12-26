@@ -36,7 +36,7 @@ RSpec.describe "sandbox check diagnostics" do
       environment = { "FIVE_PM_SANDBOX" => "1", "FIVE_PM_SANDBOX_HOST" => "synthetic.5pmweb.com",
                       "FIVE_PM_HOST" => "synthetic.5pmweb.com", "FIVE_PM_LOGIN" => "login-secret",
                       "FIVE_PM_PASSWORD" => "password-secret" }
-      Open3.capture3(environment, RbConfig.ruby, "-r", preload.path,
+      Open3.capture3(environment, RbConfig.ruby, "-rbundler/setup", "-r", preload.path,
                      File.expand_path("../bin/sandbox-check", __dir__))
     end
   end

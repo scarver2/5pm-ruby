@@ -12,13 +12,20 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ruby: ["3.2", "3.3", "3.4", "4.0"]
+        ruby: ["3.2", "3.3", "3.4", "4.0", "4.1.0"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1
+      - name: Keep subprocesses on the Ruby 4.1 toolchain
+        if: matrix.ruby == '4.1.0'
+        run: echo 'BUNDLE_VERSION=4.1.4' >> "$GITHUB_ENV"
+      - uses: ruby/setup-ruby@c04864c8440636611d91260c6d4f607989d5d39e # v1.351.0
         with:
           ruby-version: ${{ matrix.ruby }}
+          bundler: ${{ matrix.ruby == '4.1.0' && '4.1.4' || 'Gemfile.lock' }}
           bundler-cache: true
+      - name: Verify stable Ruby 4.1.0
+        if: matrix.ruby == '4.1.0'
+        run: ruby -e 'abort RUBY_DESCRIPTION unless RUBY_VERSION == "4.1.0" && RUBY_PATCHLEVEL >= 0'
       - run: bin/spec
       - run: bin/lint
       - run: bin/package-mcp
@@ -32,7 +39,7 @@ jobs:
       BUNDLE_PATH: ${{ github.workspace }}/vendor/bundle
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1
         with:
           ruby-version: "3.2"
           bundler-cache: true
