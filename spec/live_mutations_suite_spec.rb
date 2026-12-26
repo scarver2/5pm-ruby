@@ -29,7 +29,8 @@ RSpec.describe "live mutation suite cleanup", :aggregate_failures do
                     "FIVE_PM_LIVE_LEDGER" => ledger_path, "FIVE_PM_FAKE_TENANT" => tenant_path,
                     "FIVE_PM_FAKE_DENY_GROUP_REMOVE" => deny_remove ? "1" : "0" }
     _, errors, status = LiveSubprocess.capture(
-      environment, RbConfig.ruby, "-I#{root}/lib", "-I#{root}/mcp/lib", "-r", "#{root}/spec/support/live_fake_tenant",
+      environment, RbConfig.ruby, "-I#{root}/lib", "-I#{root}/mcp/lib", "-rbundler/setup",
+      "-r", "#{root}/spec/support/live_fake_tenant",
       "#{root}/spec/support/live_mutations.rb", timeout: 60
     )
     [errors.lines.map { |line| JSON.parse(line) }, status]
