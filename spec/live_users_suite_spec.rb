@@ -28,7 +28,7 @@ RSpec.describe "live User suite cleanup", :aggregate_failures do
                     "FIVE_PM_LIVE_LEDGER" => ledger_path, "FIVE_PM_FAKE_TENANT" => tenant_path,
                     "FIVE_PM_FAKE_DENY_USER_WRITES" => deny_writes ? "1" : "0" }
     output, errors, status = LiveSubprocess.capture(
-      environment, RbConfig.ruby, "-I#{root}/lib", "-r", "#{root}/spec/support/live_fake_tenant",
+      environment, RbConfig.ruby, "-I#{root}/lib", "-rbundler/setup", "-r", "#{root}/spec/support/live_fake_tenant",
       "#{root}/spec/support/live_users.rb", timeout: 60
     )
     [output, errors.lines.map { |line| JSON.parse(line) }, status]

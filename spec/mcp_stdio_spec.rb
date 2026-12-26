@@ -61,7 +61,8 @@ RSpec.describe "official MCP SDK over stdio" do
                             params: { name: "five_pm_list_tasks", arguments: { limit: 2 } })
     input = "#{message}\n"
     stdout, stderr, status = Timeout.timeout(15) do
-      Open3.capture3(environment, RbConfig.ruby, "-Imcp/lib", "-r", preload, executable, stdin_data: input)
+      Open3.capture3(environment, RbConfig.ruby, "-Imcp/lib", "-rbundler/setup", "-r", preload, executable,
+                     stdin_data: input)
     end
     expect(status).to be_success
     expect(JSON.parse(stdout).dig("result", "structuredContent", "data", "items", 0, "name")).to eq("Synthetic task")
