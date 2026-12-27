@@ -91,7 +91,9 @@ jobs:
           persist-credentials: false
       - name: Keep subprocesses on the Ruby 4.1 toolchain
         if: matrix.ruby == '4.1.0'
-        run: echo 'BUNDLE_VERSION=4.1.4' >> "$GITHUB_ENV"
+        run: |
+          echo 'BUNDLE_VERSION=4.1.4' >> "$GITHUB_ENV"
+          echo 'BUNDLER_VERSION=4.1.4' >> "$GITHUB_ENV"
       - uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
         with:
           ruby-version: ${{ matrix.ruby }}
