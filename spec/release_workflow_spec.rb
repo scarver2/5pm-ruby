@@ -23,7 +23,7 @@ RSpec.describe "trusted publishing preparation" do
       expect(events.dig("workflow_dispatch", "inputs", input, "required")).to be(true)
     end
     expect(workflow.to_yaml).not_to include("FIVE_PM_RELEASE_APPROVED")
-    expect(jobs.dig("verify", "strategy", "matrix", "ruby")).to eq(%w[3.2 3.3 3.4 4.0])
+    expect(jobs.dig("verify", "strategy", "matrix", "ruby")).to eq(%w[3.2 3.3 3.4 4.0 4.1.0])
     expect(jobs.dig("tag", "environment")).to eq("release")
     expect(jobs.dig("tag", "permissions")).to eq("contents" => "write")
     %w[publish-core publish-mcp].each do |job|
