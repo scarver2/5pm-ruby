@@ -26,6 +26,8 @@ jobs:
       GITLEAKS_VERSION: 8.30.1
       GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
       SEMGREP_VERSION: 1.187.0
+      BUNDLE_VERSION: '4.1.4'
+      BUNDLER_VERSION: '4.1.4'
 
     steps:
       - name: Checkout
@@ -36,10 +38,11 @@ jobs:
           persist-credentials: false
 
       - name: Set up Ruby
-        # ruby/setup-ruby v1.348.0
-        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973
+        # Ruby 4.1.0-capable setup
+        uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
         with:
-          ruby-version: "4.0.10"
+          ruby-version: "4.1.0"
+          bundler: "4.1.4"
           bundler-cache: true
 
       - name: Install Semgrep
